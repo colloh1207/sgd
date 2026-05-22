@@ -5,6 +5,7 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.CircleShape
@@ -424,7 +425,7 @@ fun TextMessageBubble(message: Message, isMine: Boolean, onLongPress: () -> Unit
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = if (isMine) 16.dp else 4.dp, bottomEnd = if (isMine) 4.dp else 16.dp)
         )
         .pointerInput(Unit) {
-            androidx.compose.foundation.gestures.detectTapGestures(onLongPress = {
+            detectTapGestures(onLongPress = {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress); onLongPress()
             })
         }
@@ -452,7 +453,7 @@ fun ImageMessageBubble(message: Message, isMine: Boolean, onLongPress: () -> Uni
     Box(modifier = Modifier
         .background(if (isMine) SddPink else MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
         .pointerInput(Unit) {
-            androidx.compose.foundation.gestures.detectTapGestures(onLongPress = {
+            detectTapGestures(onLongPress = {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress); onLongPress()
             })
         }
@@ -473,7 +474,7 @@ fun LocationMessageBubble(message: Message, isMine: Boolean, onLongPress: () -> 
     val haptic = LocalHapticFeedback.current
     val lat = message.latitude ?: 28.6139; val lng = message.longitude ?: 77.2090
     Card(shape = RoundedCornerShape(12.dp), modifier = Modifier.width(240.dp).pointerInput(Unit) {
-        androidx.compose.foundation.gestures.detectTapGestures(onLongPress = {
+        detectTapGestures(onLongPress = {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress); onLongPress()
         })
     }) {

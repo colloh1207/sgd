@@ -30,7 +30,10 @@ data class MessageDto(
     @SerialName("is_read") val isRead: Boolean = false,
     @SerialName("is_delivered") val isDelivered: Boolean = false,
     @SerialName("sent_at") val sentAt: String = "",
-    @SerialName("edited_at") val editedAt: String? = null
+    @SerialName("edited_at") val editedAt: String? = null,
+    @SerialName("reply_to_message_id") val replyToMessageId: String? = null,
+    @SerialName("reply_to_content") val replyToContent: String? = null,
+    @SerialName("reply_to_sender_name") val replyToSenderName: String? = null
 )
 
 @Serializable
@@ -42,5 +45,6 @@ data class SendMessageRequest(
     @SerialName("image_url") val imageUrl: String? = null,
     @SerialName("latitude") val latitude: Double? = null,
     @SerialName("longitude") val longitude: Double? = null,
-    @SerialName("location_address") val locationAddress: String? = null
+    @SerialName("location_address") val locationAddress: String? = null,
+    @SerialName("reply_to_message_id") val replyToMessageId: String? = null
 )

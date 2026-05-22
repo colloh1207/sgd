@@ -241,12 +241,12 @@ class ProductRepositoryImpl @Inject constructor(
         } catch (e: Exception) { Timber.e(e, "Error refreshing saved products") }
     }
 
-    override fun subscribeToRealtimeProducts(): kotlinx.coroutines.flow.Flow<Unit> = kotlinx.coroutines.flow.flow {
+    override fun subscribeToRealtimeProducts(): Flow<Unit> = flow {
         try {
             val realtime = try {
                 io.github.jan.supabase.realtime.Realtime
-                kotlinx.coroutines.flow.emitAll(
-                    kotlinx.coroutines.flow.flow {
+                emitAll(
+                    flow {
                         while (true) {
                             kotlinx.coroutines.delay(30_000)
                             refreshFeaturedProducts()
@@ -254,8 +254,8 @@ class ProductRepositoryImpl @Inject constructor(
                         }
                     }
                 )
-            } catch (e: Exception) { kotlinx.coroutines.flow.emitAll(kotlinx.coroutines.flow.emptyFlow()) }
-        } catch (e: Exception) { timber.log.Timber.e(e) }
+            } catch (e: Exception) { emitAll(emptyFlow()) }
+        } catch (e: Exception) { Timber.e(e) }
     }
 
     private fun defaultCategories() = listOf(

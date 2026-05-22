@@ -41,6 +41,7 @@ fun LoginScreen(
                 is AuthEvent.NavigateToHome -> onNavigateToHome()
                 is AuthEvent.NavigateToOtp -> onNavigateToOtp(uiState.phone)
                 is AuthEvent.ShowError -> {}
+                is AuthEvent.ShowSuccess -> {}
             }
         }
     }

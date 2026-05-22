@@ -1,7 +1,12 @@
 package com.sdd.marketplace.core.navigation
 
 import androidx.compose.animation.*
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -353,36 +358,36 @@ fun SddNavGraph() {
 
 @Composable
 fun LoginRequiredScreen(onNavigateToLogin: () -> Unit) {
-    androidx.compose.foundation.layout.Box(
-        modifier = androidx.compose.ui.Modifier.fillMaxSize(),
-        contentAlignment = androidx.compose.ui.Alignment.Center
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
     ) {
-        androidx.compose.foundation.layout.Column(
-            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            androidx.compose.material3.Icon(
-                androidx.compose.material.icons.Icons.Outlined.Lock,
+            Icon(
+                Icons.Outlined.Lock,
                 contentDescription = "Login Required",
-                modifier = androidx.compose.ui.Modifier.size(64.dp),
+                modifier = Modifier.size(64.dp),
                 tint = com.sdd.marketplace.core.ui.theme.SddPink
             )
-            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
-            androidx.compose.material3.Text(
+            Spacer(Modifier.height(16.dp))
+            Text(
                 "Sign in required",
-                style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
             )
-            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(8.dp))
-            androidx.compose.material3.Text(
+            Spacer(Modifier.height(8.dp))
+            Text(
                 "Please sign in to access this feature",
-                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(24.dp))
-            androidx.compose.material3.Button(
+            Spacer(Modifier.height(24.dp))
+            Button(
                 onClick = onNavigateToLogin,
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = com.sdd.marketplace.core.ui.theme.SddPink)
-            ) { androidx.compose.material3.Text("Sign In") }
+                colors = ButtonDefaults.buttonColors(containerColor = com.sdd.marketplace.core.ui.theme.SddPink)
+            ) { Text("Sign In") }
         }
     }
 }

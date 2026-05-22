@@ -36,7 +36,10 @@ fun MessageDto.toDomain() = Message(
     imageUrl = imageUrl, latitude = latitude,
     longitude = longitude, locationAddress = locationAddress,
     isRead = isRead, isDelivered = isDelivered,
-    sentAt = sentAt, editedAt = editedAt
+    sentAt = sentAt, editedAt = editedAt,
+    replyToId = replyToMessageId,
+    replyToContent = replyToContent,
+    replyToSenderName = replyToSenderName
 )
 
 fun ChatDto.toDomain() = Chat(
@@ -123,7 +126,12 @@ fun Message.toEntity() = MessageEntity(
     senderName = sender?.fullName ?: "", senderAvatarUrl = sender?.avatarUrl,
     content = content, type = type.name, imageUrl = imageUrl,
     latitude = latitude, longitude = longitude, locationAddress = locationAddress,
-    isRead = isRead, isDelivered = isDelivered, sentAt = sentAt, editedAt = editedAt
+    isRead = isRead, isDelivered = isDelivered,
+    isDeleted = isDeleted, isUnsent = isUnsent,
+    sentAt = sentAt, editedAt = editedAt,
+    replyToId = replyToId,
+    replyToContent = replyToContent,
+    replyToSenderName = replyToSenderName
 )
 
 fun MessageEntity.toDomain() = Message(
@@ -136,7 +144,11 @@ fun MessageEntity.toDomain() = Message(
     content = content, type = MessageType.valueOf(type),
     imageUrl = imageUrl, latitude = latitude, longitude = longitude,
     locationAddress = locationAddress, isRead = isRead, isDelivered = isDelivered,
-    sentAt = sentAt, editedAt = editedAt
+    isDeleted = isDeleted, isUnsent = isUnsent,
+    sentAt = sentAt, editedAt = editedAt,
+    replyToId = replyToId,
+    replyToContent = replyToContent,
+    replyToSenderName = replyToSenderName
 )
 
 fun ChatEntity.toDomain() = Chat(

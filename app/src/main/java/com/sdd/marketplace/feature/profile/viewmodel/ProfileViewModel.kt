@@ -180,4 +180,17 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun clearError() = _uiState.update { it.copy(error = null) }
+
+    fun updateProfile(updates: Map<String, Any>) = viewModelScope.launch {
+        _uiState.update { it.copy(isLoading = true) }
+        userRepository.updateProfile(updates)
+            .onSuccess { user ->
+                _uiState.update { it.copy(user = user, isLoading = false) }
+                _events.emit(ProfileEvent.ShowMessage("Profile updated successfully"))
+            }
+            .onFailure { e ->
+                _uiState.update { it.copy(error = e.message, isLoading = false) }
+                _events.emit(ProfileEvent.ShowError(e.message ?: "Update failed"))
+            }
+    }
 }

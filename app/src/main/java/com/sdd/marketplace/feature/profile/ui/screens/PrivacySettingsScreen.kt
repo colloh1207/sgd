@@ -21,7 +21,7 @@ import com.sdd.marketplace.feature.profile.viewmodel.ProfileViewModel
 @Composable
 fun PrivacySettingsScreen(navController: NavController, viewModel: ProfileViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsState()
-    val privacy = uiState.profile?.privacySettings
+    val privacy = uiState.user?.privacySettings
     val snackbarHostState = remember { SnackbarHostState() }
 
     var showLocation by remember(privacy) { mutableStateOf(privacy?.showLocation ?: true) }

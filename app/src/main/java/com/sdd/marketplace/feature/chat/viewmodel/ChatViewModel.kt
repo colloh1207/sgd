@@ -15,7 +15,7 @@ private fun stringToReportCategory(s: String): ReportCategory = when {
     s.contains("spam", ignoreCase = true) || s.contains("scam", ignoreCase = true) -> ReportCategory.SPAM
     s.contains("fake", ignoreCase = true) -> ReportCategory.FAKE_LISTING
     s.contains("harassment", ignoreCase = true) || s.contains("bully", ignoreCase = true) -> ReportCategory.HARASSMENT
-    s.contains("contact", ignoreCase = true) || s.contains("phone", ignoreCase = true) || s.contains("link", ignoreCase = true) -> ReportCategory.INAPPROPRIATE
+    s.contains("contact", ignoreCase = true) || s.contains("phone", ignoreCase = true) || s.contains("link", ignoreCase = true) -> ReportCategory.INAPPROPRIATE_CONTENT
     else -> ReportCategory.OTHER
 }
 

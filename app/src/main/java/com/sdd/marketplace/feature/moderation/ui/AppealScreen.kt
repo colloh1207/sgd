@@ -22,7 +22,6 @@ fun AppealScreen(
     viewModel: SuspensionViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    var appealText by remember { mutableStateOf("") }
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(uiState.appealSubmitted) {
@@ -65,17 +64,17 @@ fun AppealScreen(
 
             Text("Your Appeal Statement", fontWeight = FontWeight.Bold)
             OutlinedTextField(
-                value = appealText,
-                onValueChange = { appealText = it },
+                value = uiState.appealNote,
+                onValueChange = { viewModel.onAppealNoteChanged(it) },
                 modifier = Modifier.fillMaxWidth().height(180.dp),
                 placeholder = { Text("Explain why you believe this suspension was made in error, or what you will do differently. Be honest and specific.") },
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = SddPink),
                 maxLines = 10
             )
             Text(
-                "${appealText.length}/1000 characters",
+                "${uiState.appealNote.length}/1000 characters",
                 style = MaterialTheme.typography.labelSmall,
-                color = if (appealText.length > 1000) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                color = if (uiState.appealNote.length > 1000) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f))) {
@@ -93,9 +92,9 @@ fun AppealScreen(
             }
 
             Button(
-                onClick = { viewModel.submitAppeal(appealText) },
+                onClick = { viewModel.submitAppeal() },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = appealText.length in 50..1000 && !uiState.isLoading,
+                enabled = uiState.appealNote.length in 50..1000 && !uiState.isLoading,
                 colors = ButtonDefaults.buttonColors(containerColor = SddPink)
             ) {
                 if (uiState.isLoading) {

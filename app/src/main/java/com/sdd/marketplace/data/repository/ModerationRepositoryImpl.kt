@@ -3,7 +3,7 @@ package com.sdd.marketplace.data.repository
 import com.sdd.marketplace.domain.model.*
 import com.sdd.marketplace.domain.repository.*
 import io.github.jan.supabase.SupabaseClient
-import io.github.jan.supabase.gotrue.auth
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.flow.Flow

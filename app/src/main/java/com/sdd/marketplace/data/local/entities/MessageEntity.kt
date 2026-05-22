@@ -21,7 +21,10 @@ data class MessageEntity(
     val isDeleted: Boolean = false,
     val isUnsent: Boolean = false,
     val sentAt: String,
-    val editedAt: String?
+    val editedAt: String?,
+    val replyToId: String? = null,
+    val replyToContent: String? = null,
+    val replyToSenderName: String? = null
 )
 
 @Entity(tableName = "chats")
